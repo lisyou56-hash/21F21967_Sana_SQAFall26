@@ -1,3 +1,6 @@
+REORDER_LEVEL = 10
+
+
 def process_order(stock, order):
     for item in order:
         if order[item] > stock[item]:
@@ -9,8 +12,18 @@ def process_order(stock, order):
     return "Order accepted"
 
 
-stock = {"boxes": 50, "tape": 20, "labels": 12}
+def low_stock(stock):
+    items = []
+    for item in stock:
+        if stock[item] < REORDER_LEVEL:
+            items.append(item)
+    return items
 
-print(process_order(stock, {"boxes": 10, "tape": 5}))
-print(process_order(stock, {"labels": 30}))
-print(stock)
+
+if __name__ == "__main__":
+    stock = {"boxes": 50, "tape": 20, "labels": 12}
+
+    print(process_order(stock, {"boxes": 10, "tape": 5}))
+    print(process_order(stock, {"labels": 30}))
+    print(process_order(stock, {"labels": 4}))
+    print("Low stock:", low_stock(stock))
