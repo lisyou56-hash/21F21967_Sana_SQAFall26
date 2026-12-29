@@ -40,6 +40,44 @@ class TestStock(unittest.TestCase):
         self.assertEqual(result, "Order rejected: invalid quantity for tape")
         self.assertEqual(stock, {"tape": 20})
 
+    def test_nan_quantity(self):
+        stock = {"boxes": 50}
+        result = process_order(stock, {"boxes": float("nan")})
+        self.assertEqual(result, "Order rejected: invalid quantity for boxes")
+        self.assertEqual(stock, {"boxes": 50})
+
+    def test_fractional_quantity(self):
+        stock = {"boxes": 50}
+        result = process_order(stock, {"boxes": 2.5})
+        self.assertEqual(result, "Order rejected: invalid quantity for boxes")
+        self.assertEqual(stock, {"boxes": 50})
+
+    def test_boolean_quantity(self):
+        stock = {"boxes": 50}
+        result = process_order(stock, {"boxes": True})
+        self.assertEqual(result, "Order rejected: invalid quantity for boxes")
+        self.assertEqual(stock, {"boxes": 50})
+
+    def test_text_quantity(self):
+        stock = {"boxes": 50}
+        result = process_order(stock, {"boxes": "2"})
+        self.assertEqual(result, "Order rejected: invalid quantity for boxes")
+        self.assertEqual(stock, {"boxes": 50})
+
+    def test_missing_quantity(self):
+        stock = {"boxes": 50}
+        result = process_order(stock, {"boxes": None})
+        self.assertEqual(result, "Order rejected: invalid quantity for boxes")
+        self.assertEqual(stock, {"boxes": 50})
+
+    def test_number_as_item(self):
+        result = process_order({"boxes": 50}, {2: 1})
+        self.assertEqual(result, "Order rejected: unknown item 2")
+
+    def test_empty_order(self):
+        result = process_order({"boxes": 50}, {})
+        self.assertEqual(result, "Order rejected: empty order")
+
 
 if __name__ == "__main__":
     unittest.main()
