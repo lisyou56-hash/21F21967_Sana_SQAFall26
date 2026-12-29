@@ -3,6 +3,10 @@ REORDER_LEVEL = 10
 
 def process_order(stock, order):
     for item in order:
+        if item not in stock:
+            return "Order rejected: unknown item " + item
+        if order[item] <= 0:
+            return "Order rejected: invalid quantity for " + item
         if order[item] > stock[item]:
             return "Order rejected: not enough " + item
 
@@ -27,3 +31,5 @@ if __name__ == "__main__":
     print(process_order(stock, {"labels": 30}))
     print(process_order(stock, {"labels": 4}))
     print("Low stock:", low_stock(stock))
+    print(process_order(stock, {"pallets": 1}))
+    print(process_order(stock, {"tape": -5}))
